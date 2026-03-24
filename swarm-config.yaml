@@ -1,0 +1,46 @@
+# VoidKey Swarm Config
+version: 1
+
+backend: auto
+default_model: gemini-2.5-pro
+max_parallel: 5
+poll_interval_ms: 1000
+permission_mode: auto
+audit_enabled: true
+
+presets:
+
+  # ── Single wallet disposal ──────────────────────────────────────────────────
+  dispose_single:
+    description: "Dispose one compromised wallet: scout → execute → audit → report"
+    agents:
+      - {name: Scout,    mode: serial}
+      - {name: Executor, mode: serial}
+      - {name: Auditor,  mode: serial}
+      - {name: Reporter, mode: validator}
+
+  # ── Batch disposal (parallel scouting, serial execution) ───────────────────
+  dispose_batch:
+    description: "Parallel scout multiple wallets, then execute each"
+    agents:
+      - {name: Scout,            mode: parallel}
+      - {name: Scout,            mode: parallel}
+      - {name: Scout,            mode: parallel}
+      - {name: Executor,         mode: serial}
+      - {name: Auditor,          mode: serial}
+      - {name: Reporter,         mode: validator}
+
+  # ── Dry run audit ───────────────────────────────────────────────────────────
+  dry_run:
+    description: "Simulate disposal without submitting any transactions"
+    agents:
+      - {name: Scout,    mode: serial}
+      - {name: Executor, mode: serial}   # dry-run flag passed via API
+      - {name: Reporter, mode: validator}
+
+  # ── Security review of disposal receipts ───────────────────────────────────
+  audit:
+    description: "Review existing disposal receipts for completeness"
+    agents:
+      - {name: Auditor,  mode: serial}
+      - {name: Reporter, mode: validator}
