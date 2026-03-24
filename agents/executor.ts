@@ -183,6 +183,9 @@ export async function runExecutor(job: DisposalJob): Promise<void> {
     certificateTxSig:   null,
     explorerUrl:        null,
     receiptPath:        null,
+    voidBurnTxSig:      null,
+    voidBurnAmount:     null,
+    voidBurnError:      null,
   });
 
   // Attach keypair for auditor to write the certificate

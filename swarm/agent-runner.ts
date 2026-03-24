@@ -1,9 +1,9 @@
 /**
  * agent-runner.ts — VoidKey Pipeline Orchestrator
  *
- * Runs Scout → Executor → Auditor → Reporter in sequence for a single job.
- * Each stage updates job state via job-store. Errors are caught per-stage
- * so a partial failure is recorded and the job is marked failed gracefully.
+ * Scout → Executor → Auditor → Reporter → Burner
+ * Each stage updates job state via job-store.
+ * Errors are caught per-stage; later stages (Reporter, Burner) are non-fatal.
  */
 
 import { DisposalJob } from './types';
@@ -12,6 +12,7 @@ import { runScout }     from '../agents/scout';
 import { runExecutor }  from '../agents/executor';
 import { runAuditor }   from '../agents/auditor';
 import { runReporter }  from '../agents/reporter';
+import { runBurner }    from '../agents/burner';
 
 export async function runAgentPipeline(job: DisposalJob): Promise<void> {
   // ── Stage 1: Scout ──────────────────────────────────────────────────────────
@@ -40,7 +41,6 @@ export async function runAgentPipeline(job: DisposalJob): Promise<void> {
     store.appendEvent(job.id, 'auditor', 'info', 'Verifying certificate and writing receipt');
     await runAuditor(job);
   } catch (e: any) {
-    // Clean up private props before marking failed
     cleanPrivateProps(job);
     store.failJob(job.id, `auditor failed: ${e.message}`);
     return;
@@ -49,12 +49,21 @@ export async function runAgentPipeline(job: DisposalJob): Promise<void> {
   // Clean up Connection/Keypair objects BEFORE serializing or completing the job
   cleanPrivateProps(job);
 
-  // ── Stage 4: Reporter ───────────────────────────────────────────────────────
+  // ── Stage 4: Reporter (non-fatal) ────────────────────────────────────────────
   try {
     store.appendEvent(job.id, 'reporter', 'info', 'Generating final report');
     await runReporter(job);
   } catch (e: any) {
     store.appendEvent(job.id, 'reporter', 'warn', `Reporter failed (non-fatal): ${e.message}`);
+  }
+
+  // ── Stage 5: Burner — VOID deflationary burn (non-fatal) ─────────────────────
+  store.updateJobStatus(job.id, 'burning');
+  store.appendEvent(job.id, 'burner', 'info', 'Initiating VOID token burn');
+  try {
+    await runBurner(job);
+  } catch (e: any) {
+    store.appendEvent(job.id, 'burner', 'warn', `VOID burn failed (non-fatal): ${e.message}`);
   }
 
   store.completeJob(job.id);
@@ -67,3 +76,4 @@ function cleanPrivateProps(job: DisposalJob): void {
     if (key.startsWith('__')) delete j[key];
   }
 }
+

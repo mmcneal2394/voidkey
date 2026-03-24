@@ -61,6 +61,9 @@ export async function runAuditor(job: DisposalJob): Promise<void> {
     certificateTxSig:  certSig,
     explorerUrl,
     receiptPath,
+    voidBurnTxSig:     existing?.voidBurnTxSig      ?? null,
+    voidBurnAmount:    existing?.voidBurnAmount      ?? null,
+    voidBurnError:     existing?.voidBurnError       ?? null,
   });
 
   // ── Write full receipt JSON ───────────────────────────────────────────────

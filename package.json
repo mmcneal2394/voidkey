@@ -7,9 +7,11 @@
     "dispose": "npx ts-node src/index.ts",
     "swarm:start": "npx ts-node src/index.ts --swarm",
     "swarm:dev": "npx nodemon --watch src --watch swarm --watch agents --ext ts --exec ts-node src/index.ts --swarm",
+    "launch:void": "npx ts-node scripts/launch-void-token.ts",
     "build": "tsc"
   },
   "dependencies": {
+    "@bagsfm/bags-sdk": "^1.3.4",
     "@solana/spl-memo": "^0.2.2",
     "@solana/spl-token": "^0.4.6",
     "@solana/web3.js": "^1.95.4",

@@ -7,10 +7,11 @@ export type JobStatus =
   | 'scouting'
   | 'executing'
   | 'auditing'
+  | 'burning'
   | 'complete'
   | 'failed';
 
-export type AgentRole = 'scout' | 'executor' | 'auditor' | 'reporter';
+export type AgentRole = 'scout' | 'executor' | 'auditor' | 'reporter' | 'burner';
 
 export interface DisposalRequest {
   /** Base58 pubkey of the wallet to destroy */
@@ -60,6 +61,10 @@ export interface DisposalJob {
     certificateTxSig:    string | null;
     explorerUrl:         string | null;
     receiptPath:         string | null;
+    // VOID token burn
+    voidBurnTxSig:       string | null;
+    voidBurnAmount:      number | null;  // UI-display amount (e.g. 1000000)
+    voidBurnError:       string | null;
   };
   error?:  string;
   events:  AgentEvent[];
