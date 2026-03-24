@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "jobId": "1ab1ad70-2322-435c-b7e6-7ef791de907d",
+  "disposedWallet": "PbLbcriwhjL2q3q7LvG5bLr896xXzgfMTVQEAYuPEtD",
+  "safeWallet": "DYw8jCTfwHNRJhhmFcbXvVDTqWMEVFBX6ZKUmG5CNSKH",
+  "timestamp": "2026-03-24T00:39:05.968Z",
+  "cluster": "devnet",
+  "dryRun": true,
+  "assetsFound": 0,
+  "tokenAccountsClosed": 0,
+  "nftsMoved": 0,
+  "solBalanceBefore": 0,
+  "solRecoveredFromRent": 0,
+  "solDrained": 0,
+  "dustBurned": false,
+  "dustBurnedSol": 0,
+  "certificateTxSig": null,
+  "explorerUrl": null,
+  "events": [
+    {
+      "role": "scout",
+      "level": "info",
+      "message": "Starting asset discovery",
+      "timestamp": "2026-03-24T00:39:04.995Z"
+    },
+    {
+      "role": "scout",
+      "level": "info",
+      "message": "Scanning wallet PbLbcriw… on devnet",
+      "timestamp": "2026-03-24T00:39:04.997Z"
+    },
+    {
+      "role": "scout",
+      "level": "success",
+      "message": "Found 0 token accounts (0 NFTs) | SOL: 0.000000 | Rent recoverable: 0.000000 SOL",
+      "timestamp": "2026-03-24T00:39:05.561Z"
+    },
+    {
+      "role": "executor",
+      "level": "info",
+      "message": "Starting disposal pipeline",
+      "timestamp": "2026-03-24T00:39:05.561Z"
+    },
+    {
+      "role": "executor",
+      "level": "info",
+      "message": "Pipeline: wallet PbLbcriw… → safe DYw8jCTf… | dry=true burn=false",
+      "timestamp": "2026-03-24T00:39:05.632Z"
+    },
+    {
+      "role": "executor",
+      "level": "info",
+      "message": "No non-zero SPL balances to drain",
+      "timestamp": "2026-03-24T00:39:05.857Z"
+    },
+    {
+      "role": "executor",
+      "level": "warn",
+      "message": "Insufficient SOL for final drain",
+      "timestamp": "2026-03-24T00:39:05.968Z"
+    },
+    {
+      "role": "auditor",
+      "level": "info",
+      "message": "Verifying certificate and writing receipt",
+      "timestamp": "2026-03-24T00:39:05.968Z"
+    },
+    {
+      "role": "auditor",
+      "level": "info",
+      "message": "[DRY] Would submit on-chain disposal certificate memo",
+      "timestamp": "2026-03-24T00:39:05.968Z"
+    }
+  ]
+}

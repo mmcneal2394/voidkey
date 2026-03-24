@@ -9,11 +9,16 @@
  */
 
 import express, { Request, Response } from 'express';
+import cors                           from 'cors';
 import { coordinator }                from './coordinator';
 import * as store                     from './job-store';
 import { DisposalRequest }            from './types';
 
 const app = express();
+
+// Allow any origin in development — lock down in production via CORS_ORIGIN env
+const allowedOrigin = process.env.CORS_ORIGIN || '*';
+app.use(cors({ origin: allowedOrigin }));
 app.use(express.json({ limit: '1mb' }));
 
 // ── POST /dispose ─────────────────────────────────────────────────────────────
@@ -73,11 +78,21 @@ app.get('/jobs', (_req: Request, res: Response) => {
 });
 
 // ── GET /jobs/:id ─────────────────────────────────────────────────────────────
+// Strip private __* properties (Connection, Keypair objects) attached by executor
+// to avoid circular JSON serialization errors
+function sanitizeJob(job: Record<string, unknown>): Record<string, unknown> {
+  const clean: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(job)) {
+    if (!k.startsWith('__')) clean[k] = v;
+  }
+  return clean;
+}
+
 app.get('/jobs/:id', (req: Request, res: Response) => {
   const jobId = String(req.params.id);
   const job   = store.getJob(jobId);
   if (!job) return res.status(404).json({ error: `Job ${jobId} not found` });
-  return res.json(job);
+  return res.json(sanitizeJob(job as unknown as Record<string, unknown>));
 });
 
 // ── GET /health ───────────────────────────────────────────────────────────────

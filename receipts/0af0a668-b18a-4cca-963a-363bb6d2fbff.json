@@ -1,0 +1,104 @@
+{
+  "id": "0af0a668-b18a-4cca-963a-363bb6d2fbff",
+  "status": "complete",
+  "request": {
+    "wallet": "5Wo8YgCq5aEdFdUcVpRUqPCVGNfJwNqKRsY5TasTmEHV",
+    "toAddress": "DYw8jCTfwHNRJhhmFcbXvVDTqWMEVFBX6ZKUmG5CNSKH",
+    "keypairPath": "./test-wallet.json",
+    "rpcUrl": "https://api.devnet.solana.com",
+    "burnDust": false,
+    "dryRun": true
+  },
+  "createdAt": "2026-03-24T00:46:35.240Z",
+  "updatedAt": "2026-03-24T00:46:35.662Z",
+  "events": [
+    {
+      "role": "scout",
+      "level": "info",
+      "message": "Starting asset discovery",
+      "timestamp": "2026-03-24T00:46:35.241Z"
+    },
+    {
+      "role": "scout",
+      "level": "info",
+      "message": "Scanning wallet 5Wo8YgCq… on devnet",
+      "timestamp": "2026-03-24T00:46:35.243Z"
+    },
+    {
+      "role": "scout",
+      "level": "success",
+      "message": "Found 0 token accounts (0 NFTs) | SOL: 0.000000 | Rent recoverable: 0.000000 SOL",
+      "timestamp": "2026-03-24T00:46:35.473Z"
+    },
+    {
+      "role": "executor",
+      "level": "info",
+      "message": "Starting disposal pipeline",
+      "timestamp": "2026-03-24T00:46:35.473Z"
+    },
+    {
+      "role": "executor",
+      "level": "info",
+      "message": "Pipeline: wallet 5Wo8YgCq… → safe DYw8jCTf… | dry=true burn=false",
+      "timestamp": "2026-03-24T00:46:35.540Z"
+    },
+    {
+      "role": "executor",
+      "level": "info",
+      "message": "No non-zero SPL balances to drain",
+      "timestamp": "2026-03-24T00:46:35.623Z"
+    },
+    {
+      "role": "executor",
+      "level": "warn",
+      "message": "Insufficient SOL for final drain",
+      "timestamp": "2026-03-24T00:46:35.657Z"
+    },
+    {
+      "role": "auditor",
+      "level": "info",
+      "message": "Verifying certificate and writing receipt",
+      "timestamp": "2026-03-24T00:46:35.658Z"
+    },
+    {
+      "role": "auditor",
+      "level": "info",
+      "message": "[DRY] Would submit on-chain disposal certificate memo",
+      "timestamp": "2026-03-24T00:46:35.658Z"
+    },
+    {
+      "role": "auditor",
+      "level": "success",
+      "message": "Receipt saved → C:\\voidkey\\receipts\\0af0a668-b18a-4cca-963a-363bb6d2fbff.json",
+      "timestamp": "2026-03-24T00:46:35.659Z"
+    },
+    {
+      "role": "reporter",
+      "level": "info",
+      "message": "Generating final report",
+      "timestamp": "2026-03-24T00:46:35.660Z"
+    },
+    {
+      "role": "reporter",
+      "level": "success",
+      "message": "Report generated",
+      "timestamp": "2026-03-24T00:46:35.662Z"
+    }
+  ],
+  "manifest": {
+    "solBalance": 0,
+    "tokenAccountCount": 0,
+    "nftCount": 0,
+    "totalRentRecoverable": 0
+  },
+  "result": {
+    "tokensDrained": 0,
+    "accountsClosed": 0,
+    "rentRecoveredSol": 0,
+    "solDrainedSol": 0,
+    "dustBurnedSol": 0,
+    "certificateTxSig": null,
+    "explorerUrl": null,
+    "receiptPath": "C:\\voidkey\\receipts\\0af0a668-b18a-4cca-963a-363bb6d2fbff.json"
+  }
+}

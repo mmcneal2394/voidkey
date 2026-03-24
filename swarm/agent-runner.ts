@@ -40,18 +40,30 @@ export async function runAgentPipeline(job: DisposalJob): Promise<void> {
     store.appendEvent(job.id, 'auditor', 'info', 'Verifying certificate and writing receipt');
     await runAuditor(job);
   } catch (e: any) {
+    // Clean up private props before marking failed
+    cleanPrivateProps(job);
     store.failJob(job.id, `auditor failed: ${e.message}`);
     return;
   }
+
+  // Clean up Connection/Keypair objects BEFORE serializing or completing the job
+  cleanPrivateProps(job);
 
   // ── Stage 4: Reporter ───────────────────────────────────────────────────────
   try {
     store.appendEvent(job.id, 'reporter', 'info', 'Generating final report');
     await runReporter(job);
   } catch (e: any) {
-    // Reporter failure is non-fatal — job still succeeded
     store.appendEvent(job.id, 'reporter', 'warn', `Reporter failed (non-fatal): ${e.message}`);
   }
 
   store.completeJob(job.id);
+}
+
+/** Remove private properties stored on job for inter-agent passing (avoid circular JSON) */
+function cleanPrivateProps(job: DisposalJob): void {
+  const j = job as unknown as Record<string, unknown>;
+  for (const key of Object.keys(j)) {
+    if (key.startsWith('__')) delete j[key];
+  }
 }

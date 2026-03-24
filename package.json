@@ -4,21 +4,23 @@
   "description": "Solana compromised wallet disposal system — drain, close, burn, certify.",
   "main": "src/index.ts",
   "scripts": {
-    "dispose":     "npx ts-node src/index.ts",
+    "dispose": "npx ts-node src/index.ts",
     "swarm:start": "npx ts-node src/index.ts --swarm",
-    "swarm:dev":   "npx nodemon --watch src --watch swarm --watch agents --ext ts --exec ts-node src/index.ts --swarm",
-    "build":       "tsc"
+    "swarm:dev": "npx nodemon --watch src --watch swarm --watch agents --ext ts --exec ts-node src/index.ts --swarm",
+    "build": "tsc"
   },
   "dependencies": {
     "@solana/spl-memo": "^0.2.2",
     "@solana/spl-token": "^0.4.6",
     "@solana/web3.js": "^1.95.4",
     "bs58": "^6.0.0",
+    "cors": "^2.8.6",
     "dotenv": "^16.4.5",
     "express": "^5.2.1",
     "uuid": "^13.0.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^22.0.0",
     "@types/uuid": "^10.0.0",
